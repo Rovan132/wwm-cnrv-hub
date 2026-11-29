@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "name": "yar_api",
+      "type": "json_api",
+      "enabled": true,
+      "url": "https://codes.yar.gg/api/codes",
+      "timeout": 10,
+      "active_key": "active",
+      "expired_key": "expired",
+      "code_field": "code",
+      "expires_field": "expiresAt",
+      "added_field": "addedAt",
+      "note": "Primary community API (yar.gg)"
+    },
+    {
+      "name": "backup_json_example",
+      "type": "json_api",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/YOUR_USER/YOUR_BACKUP_REPO/main/codes.json",
+      "timeout": 10,
+      "active_key": "active",
+      "expired_key": "expired",
+      "code_field": "code",
+      "expires_field": "expiresAt",
+      "added_field": "addedAt",
+      "note": "Example JSON API backup source — set enabled=true and replace url to activate"
+    },
+    {
+      "name": "backup_wiki_html_example",
+      "type": "html_regex",
+      "enabled": false,
+      "url": "https://example.com/where-winds-meet-codes",
+      "timeout": 10,
+      "pattern": "(?:Code|兌換碼)[\\s:：]+([A-Z0-9]{6,20})",
+      "note": "Example HTML regex backup source — set enabled=true, update url & regex capture group 1"
+    }
+  ]
+}
