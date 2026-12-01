@@ -1,10 +1,16 @@
 {
-  "updatedAt": "2026-11-29T18:34:00Z",
+  "updatedAt": "2026-12-01T18:48:02Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
+    {
+      "code": "ANN68DAEPAP",
+      "addedAt": "2026-12-01T13:30:14.943Z",
+      "expiresAt": "2026-12-04T23:59:59.000Z",
+      "source": "yar_api"
+    },
     {
       "code": "ANN3J8NKYXD",
       "addedAt": "2026-11-29T09:02:10.681Z",
