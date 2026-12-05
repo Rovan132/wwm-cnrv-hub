@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T20:26:18Z",
+  "updatedAt": "2026-12-05T03:23:51Z",
   "sources": [
     "yar_api",
     "manual"
@@ -9,12 +9,6 @@
       "code": "WWMBEYOND",
       "addedAt": "2026-12-04T14:32:19.143Z",
       "expiresAt": null,
-      "source": "yar_api"
-    },
-    {
-      "code": "WWM26ANNIBASH",
-      "addedAt": "2026-11-23T16:38:54.460Z",
-      "expiresAt": "2026-12-04T23:59:00.000Z",
       "source": "yar_api"
     },
     {
@@ -179,6 +173,12 @@
       "code": "ANNKK3FCEEA",
       "addedAt": "2026-11-24T12:45:58.599Z",
       "expiresAt": "2026-12-04T00:18:03.904Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "WWM26ANNIBASH",
+      "addedAt": "2026-11-23T16:38:54.460Z",
+      "expiresAt": "2026-12-04T23:59:00.000Z",
       "source": "yar_api"
     },
     {
@@ -1096,7 +1096,7 @@
     {
       "code": "ANNI26GATHER",
       "addedAt": "2026-11-12T16:56:13.827Z",
-      "expiresAt": "2026-12-04T20:26:18Z",
+      "expiresAt": "2026-12-04T14:32:49.675Z",
       "source": "yar_api"
     },
     {
