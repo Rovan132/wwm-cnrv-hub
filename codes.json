@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:44:57Z",
+  "updatedAt": "2026-12-06T03:00:13Z",
   "sources": [
     "yar_api",
     "manual"
@@ -472,7 +472,7 @@
     {
       "code": "WWM1114PARTY",
       "addedAt": "2026-11-15T22:52:16.566Z",
-      "expiresAt": "2026-12-05T21:44:57Z",
+      "expiresAt": "2026-12-05T17:14:26.054Z",
       "source": "yar_api"
     },
     {
