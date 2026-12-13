@@ -1,26 +1,56 @@
 {
-  "updatedAt": "2026-12-12T09:13:44Z",
+  "updatedAt": "2026-12-13T01:51:50Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
     {
+      "code": "YM4HTEP6H8",
+      "addedAt": "2026-12-12T17:56:35.488Z",
+      "expiresAt": "2027-01-06T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "WEJQM7HX8P",
+      "addedAt": "2026-12-12T17:56:35.332Z",
+      "expiresAt": "2027-01-06T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "JJ4KC6T776",
+      "addedAt": "2026-12-12T15:56:48.377Z",
+      "expiresAt": "2027-01-06T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "YM64NYHDD8",
+      "addedAt": "2026-12-12T10:43:17.326Z",
+      "expiresAt": "2027-01-06T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "MKF6DN3EW3",
+      "addedAt": "2026-12-12T10:43:17.201Z",
+      "expiresAt": "2027-01-06T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
       "code": "HTMT6YTFPD",
       "addedAt": "2026-12-11T17:51:38.359Z",
-      "expiresAt": null,
+      "expiresAt": "2027-01-06T00:00:00.000Z",
       "source": "yar_api"
     },
     {
       "code": "DA4X48NY3W",
       "addedAt": "2026-12-11T17:51:38.359Z",
-      "expiresAt": null,
+      "expiresAt": "2027-01-06T00:00:00.000Z",
       "source": "yar_api"
     },
     {
       "code": "PS8WWA6RYA",
       "addedAt": "2026-12-11T17:51:38.350Z",
-      "expiresAt": null,
+      "expiresAt": "2027-01-06T00:00:00.000Z",
       "source": "yar_api"
     },
     {
