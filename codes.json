@@ -1,10 +1,22 @@
 {
-  "updatedAt": "2026-12-16T01:59:12Z",
+  "updatedAt": "2026-12-16T22:05:24Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
+    {
+      "code": "DQYCJCKJED",
+      "addedAt": "2026-12-16T21:59:27.663Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "JIANGNAN25",
+      "addedAt": "2026-12-16T18:34:01.227Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
     {
       "code": "ESWAQTKQXF",
       "addedAt": "2026-12-15T07:54:23.598Z",
