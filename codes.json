@@ -1,10 +1,16 @@
 {
-  "updatedAt": "2026-12-18T18:40:15Z",
+  "updatedAt": "2026-12-18T23:24:08Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
+    {
+      "code": "SXDJEC3YHK",
+      "addedAt": "2026-12-18T20:47:48.052Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
     {
       "code": "YP4EX4MAKY",
       "addedAt": "2026-12-18T18:15:30.298Z",
