@@ -1,14 +1,38 @@
 {
-  "updatedAt": "2026-12-17T23:23:45Z",
+  "updatedAt": "2026-12-18T12:08:04Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
     {
+      "code": "WWM66666",
+      "addedAt": "2026-12-18T09:45:32.742Z",
+      "expiresAt": null,
+      "source": "yar_api"
+    },
+    {
+      "code": "THANKSGOOSE",
+      "addedAt": "2026-12-18T09:45:32.742Z",
+      "expiresAt": null,
+      "source": "yar_api"
+    },
+    {
+      "code": "WWM20261225",
+      "addedAt": "2026-12-18T09:45:32.727Z",
+      "expiresAt": null,
+      "source": "yar_api"
+    },
+    {
+      "code": "LOCALHOST42",
+      "addedAt": "2026-12-18T09:32:18.252Z",
+      "expiresAt": null,
+      "source": "yar_api"
+    },
+    {
       "code": "JD6NRQ7CA4",
       "addedAt": "2026-12-17T21:02:36.074Z",
-      "expiresAt": null,
+      "expiresAt": "2027-01-07T00:00:00.000Z",
       "source": "yar_api"
     },
     {
