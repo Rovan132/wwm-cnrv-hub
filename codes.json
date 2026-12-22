@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T19:49:57Z",
+  "updatedAt": "2026-12-22T13:37:54Z",
   "sources": [
     "yar_api",
     "manual"
@@ -230,12 +230,6 @@
     {
       "code": "11GOOSE14GIFT",
       "addedAt": "2026-11-14T19:49:23.232Z",
-      "expiresAt": null,
-      "source": "yar_api"
-    },
-    {
-      "code": "WWMRDTWIKIGO",
-      "addedAt": "2026-11-10T17:35:24.029Z",
       "expiresAt": null,
       "source": "yar_api"
     },
@@ -1313,6 +1307,12 @@
       "code": "ANNI26GATHER",
       "addedAt": "2026-11-12T16:56:13.827Z",
       "expiresAt": "2026-12-04T14:32:49.675Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "WWMRDTWIKIGO",
+      "addedAt": "2026-11-10T17:35:24.029Z",
+      "expiresAt": "2026-12-22T13:37:54Z",
       "source": "yar_api"
     },
     {
