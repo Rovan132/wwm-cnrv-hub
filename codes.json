@@ -1,10 +1,16 @@
 {
-  "updatedAt": "2026-12-24T05:12:22Z",
+  "updatedAt": "2026-12-24T13:25:09Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
+    {
+      "code": "KXNPK8PR4K",
+      "addedAt": "2026-12-24T09:47:41.071Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
     {
       "code": "QSXWXJQEHW",
       "addedAt": "2026-12-24T03:08:45.266Z",
