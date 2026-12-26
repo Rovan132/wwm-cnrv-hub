@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26T04:55:07Z",
+  "updatedAt": "2026-12-26T12:35:28Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
     {
-      "code": "RSHCHPP3RRC",
-      "addedAt": "2026-12-25T20:41:48.675Z",
+      "code": "WDKRK3JH6N",
+      "addedAt": "2026-12-26T05:37:48.087Z",
       "expiresAt": "2027-01-07T00:00:00.000Z",
       "source": "yar_api"
     },
@@ -421,6 +421,12 @@
     }
   ],
   "expired": [
+    {
+      "code": "RSHCHPP3RRC",
+      "addedAt": "2026-12-25T20:41:48.675Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
     {
       "code": "ANNNT7AKW6H",
       "addedAt": "2026-12-03T18:36:25.686Z",
