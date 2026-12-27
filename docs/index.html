@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WWM墨家助手 (WWM Mohist Assistant) — C&amp;R Studio</title>
+  <meta name="description" content="WWM墨家助手 (WWM Mohist Assistant) — 為《燕雲十六聲》打造的 Windows 原生獨立桌面助手。內建兌換碼追蹤與 Google 試算表雲端同步、墨家工程、墨家論文、墨家紙繪與燕嘰夥伴懸浮視窗。" />
+  <link rel="icon" type="image/png" href="crwwm_icon.png" />
+  <style>
+    :root {
+      --bg-main: #17152B;
+      --bg-nav: #1E1B36;
+      --bg-card: #272343;
+      --bg-card-2: #302A50;
+      --border: #403962;
+      --primary: #5E58BE;
+      --primary-hover: #716BD2;
+      --violet-glow: #8A6AD0;
+      --accent: #F1BFE4;
+      --rose: #F57FC2;
+      --gold: #FBCF88;
+      --text: #F3F0FF;
+      --text-sub: #C4BCDE;
+      --text-muted: #A59DBF;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 85% 45% at 50% 0%, rgba(138, 106, 208, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 95% 95%, rgba(245, 127, 194, 0.16) 0%, transparent 60%),
+        var(--bg-main);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(30, 27, 54, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    header.hero {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      background: linear-gradient(155deg, rgba(39, 35, 67, 0.94), rgba(27, 24, 50, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      filter: drop-shadow(0 8px 22px rgba(138, 106, 208, 0.55));
+      flex-shrink: 0;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(94, 88, 190, 0.28);
+      border: 1px solid rgba(166, 154, 250, 0.45);
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--text-sub);
+      font-size: 15px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg-card-2);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #5E58BE, #8A6AD0);
+      border-color: #A69AFA;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #716BD2, #9A7BE0); transform: translateY(-1px); }
+    .btn-gold {
+      background: rgba(251, 207, 136, 0.14);
+      border-color: rgba(251, 207, 136, 0.55);
+      color: var(--gold);
+    }
+    .btn-gold:hover { background: rgba(251, 207, 136, 0.24); transform: translateY(-1px); }
+    .btn:hover { background: #3A2C77; }
+    .section-title {
+      margin: 42px 0 16px;
+      font-size: 22px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title span { color: var(--gold); font-size: 14px; font-weight: 500; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(39, 35, 67, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(27, 24, 50, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+    .google-box {
+      margin-top: 34px;
+      background: linear-gradient(160deg, rgba(48, 42, 80, 0.92), rgba(33, 29, 61, 0.96));
+      border: 1px solid #5E58BE;
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .google-box h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--gold);
+    }
+    .google-box p, .google-box li {
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+    .google-box ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    code {
+      background: rgba(23, 21, 43, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 13px;
+      color: var(--gold);
+      word-break: break-all;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <img src="crwwm_icon.png" alt="WWM墨家助手" />
+        <span>WWM墨家助手 · C&amp;R Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#google-sync">Google 同步說明</a>
+        <a href="privacy.html">Privacy Policy / 隱私權政策</a>
+        <a href="terms.html">Terms / 條款</a>
+        <a href="https://cnrstudio.cc/">C&amp;R Studio</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <img class="logo" src="crwwm_icon.png" alt="WWM墨家助手 Icon" />
+      <div class="hero-text">
+        <div class="eyebrow">C&amp;R Studio · Official Desktop Companion <span class="badge">v3.2.0 Dawn Violet</span></div>
+        <h1>WWM墨家助手 (WWM Mohist Assistant)</h1>
+        <p class="subtitle">
+          專為《燕雲十六聲》（<em>Where Winds Meet</em>）打造的 Windows 原生獨立桌面工具。免安裝任何外部執行環境，整合多角色兌換碼追蹤、選用式 Google 試算表雲端同步、解析度自適應日常工程、燕嘰夥伴迷你懸浮介面與 6 國語系切換。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Rovan132/wwm-cnrv-hub/releases">下載最新版本 / Releases</a>
+          <a class="btn btn-gold" href="https://ko-fi.com/roceirovankuo" target="_blank" rel="noopener">贊助支持 / Ko-fi</a>
+          <a class="btn" href="privacy.html">隱私權政策 / Privacy Policy</a>
+          <a class="btn" href="https://cnrstudio.cc/">C&amp;R Studio 主站</a>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Windows 10 / 11 獨立單檔</span>
+          <span class="pill">1600×900 · 1920×1080 · 2560×1440 自適應</span>
+          <span class="pill">繁中 · 簡中 · EN · VI · TH · AR</span>
+          <span class="pill">止戈公平防護機制</span>
+        </div>
+      </div>
+    </header>
+
+    <h2 class="section-title" id="features">核心模組特色 <span>Core Features</span></h2>
+    <section class="grid">
+      <div class="card">
+        <h3>🎁 多角色兌換碼 ＋ 雲端同步</h3>
+        <p>
+          自動同步最新有效／過期兌換碼，支援多角色領取狀態標記與舊序號批次匯入；並可選用個人 Google 帳號同步至專屬 Google 試算表，跨電腦無縫接軌。
+        </p>
+      </div>
+      <div class="card">
+        <h3>⚙ 墨家工程與工程組裝</h3>
+        <p>
+          內建精選日常採集、家業、戰令與活動輔助工程，全面採用遊戲客戶端相對座標自適應；支援最多 5 個工程圖紙順序串接執行。
+        </p>
+      </div>
+      <div class="card">
+        <h3>📜 墨家論文與墨家紙繪</h3>
+        <p>
+          支援自然語言快速編寫步驟與單視窗背景操作錄製（附錄製提示音），並內建「止戈」防作弊隨機延遲防護，堅持純生活輔助、不破壞競技公平。
+        </p>
+      </div>
+      <div class="card">
+        <h3>🐦 燕嘰夥伴迷你懸浮 HUD</h3>
+        <p>
+          不佔畫面的迷你桌面夥伴，動態顯示待機／運作狀態、遊戲視窗偵測提醒，以及上方展開式快速切換下拉選單。
+        </p>
+      </div>
+      <div class="card">
+        <h3>🌐 6 國語系即時切換</h3>
+        <p>
+          完整支援繁體中文、簡體中文、英文（Mohist Hill）、越南文、泰文與阿拉伯文（RTL 介面），自由切換即時生效。
+        </p>
+      </div>
+      <div class="card">
+        <h3>🔒 本機優先・零後端蒐集</h3>
+        <p>
+          所有設定與 OAuth 權杖皆存放於使用者本機（Windows DPAPI 加密），不經由任何第三方伺服器中轉您的試算表資料。
+        </p>
+      </div>
+    </section>
+
+    <section class="google-box" id="google-sync">
+      <h2>Google API User Data Transparency / Google 試算表同步隱私聲明</h2>
+      <p>
+        Signing in with Google in <strong>WWM墨家助手 (WWM Mohist Assistant)</strong> is <strong>completely optional</strong> and solely powers the Redeem Code Google Sheets Cloud Sync feature:
+      </p>
+      <ul>
+        <li><code>openid</code>, <code>email</code>, <code>profile</code> — Displays your signed-in Google email address inside the app's local sync status bar.</li>
+        <li><code>https://www.googleapis.com/auth/drive.file</code> &amp; <code>https://www.googleapis.com/auth/spreadsheets</code> — Allows you to automatically create a dedicated redeem-code spreadsheet or bind an existing spreadsheet URL in your own Google Drive, and read/write redeem code claim statuses only when you click Create, Bind, or Sync.</li>
+        <li><strong>Limited Use Compliance:</strong> WWM墨家助手's use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener" style="color:#FBCF88;">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      </ul>
+      <p style="margin-top:12px;">
+        Full policy details: <a href="privacy.html" style="color:#F1BFE4;font-weight:600;">Privacy Policy / 隱私權政策</a> · <a href="terms.html" style="color:#F1BFE4;font-weight:600;">Terms of Service / 服務條款</a>
+      </p>
+    </section>
+
+    <footer>
+      <div>
+        <a href="privacy.html">Privacy Policy (隱私權政策)</a>
+        <a href="terms.html">Terms of Service (服務條款)</a>
+        <a href="https://cnrstudio.cc/">C&amp;R Studio</a>
+      </div>
+      <div>© 2026 C&amp;R Studio · Contact: <a href="mailto:rovan132@gmail.com" style="margin-right:0;">rovan132@gmail.com</a></div>
+    </footer>
+  </div>
+</body>
+</html>
