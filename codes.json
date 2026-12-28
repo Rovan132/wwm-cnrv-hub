@@ -1,20 +1,32 @@
 {
-  "updatedAt": "2026-12-27T23:31:41Z",
+  "updatedAt": "2026-12-28T05:08:17Z",
   "sources": [
     "yar_api",
     "manual"
   ],
   "active": [
     {
-      "code": "RSHXPWTNW6C",
-      "addedAt": "2026-12-27T18:51:35.951Z",
-      "expiresAt": null,
+      "code": "MP6JKJEE6E",
+      "addedAt": "2026-12-28T00:51:03.545Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
       "source": "yar_api"
     },
     {
-      "code": "RSHX8JMPJRN",
-      "addedAt": "2026-12-27T18:51:33.920Z",
-      "expiresAt": null,
+      "code": "KQKJ3K3MHN",
+      "addedAt": "2026-12-28T00:51:03.545Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "JKJPH4JKMT",
+      "addedAt": "2026-12-28T00:51:03.545Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "KEAWY74YDN",
+      "addedAt": "2026-12-28T00:51:03.526Z",
+      "expiresAt": "2027-01-07T00:00:00.000Z",
       "source": "yar_api"
     },
     {
@@ -733,6 +745,18 @@
     }
   ],
   "expired": [
+    {
+      "code": "RSHXPWTNW6C",
+      "addedAt": "2026-12-27T18:51:35.951Z",
+      "expiresAt": "2026-12-28T05:08:17Z",
+      "source": "yar_api"
+    },
+    {
+      "code": "RSHX8JMPJRN",
+      "addedAt": "2026-12-27T18:51:33.920Z",
+      "expiresAt": "2026-12-28T05:08:17Z",
+      "source": "yar_api"
+    },
     {
       "code": "RCAYPHM3TXH",
       "addedAt": "2026-12-26T18:13:44.275Z",
