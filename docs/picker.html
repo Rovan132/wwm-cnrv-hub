@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>選擇 Google 試算表 — 燕雲十六聲．墨家助手 WWM_CnRV</title>
+  <style>
+    :root {
+      --bg: #17152B;
+      --card: #272343;
+      --border: #403962;
+      --primary: #5E58BE;
+      --accent: #F1BFE4;
+      --gold: #FBCF88;
+      --text: #F3F0FF;
+      --sub: #C4BCDE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft JhengHei UI", "Segoe UI", system-ui, sans-serif;
+      padding: 20px;
+    }
+    .box {
+      max-width: 520px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    h1 { margin: 0 0 10px; font-size: 20px; color: var(--gold); }
+    p { margin: 0 0 18px; color: var(--sub); font-size: 14px; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid #8A6AD0;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #716BD2; }
+    .status { margin-top: 14px; font-size: 13px; color: var(--accent); }
+  </style>
+  <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+  <div class="box">
+    <h1>選擇 Google 試算表</h1>
+    <p id="desc">正在載入 Google 雲端硬碟檔案選擇器，請選擇您要與《WWM墨家助手》同步的試算表（支援個人資料夾與「與我共用」的試算表）…</p>
+    <button id="reopenBtn" class="btn" style="display:none;" onclick="openPicker()">重新開啟檔案選擇器</button>
+    <div id="status" class="status">初始化中…</div>
+  </div>
+
+  <script>
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const queryParams = new URLSearchParams(window.location.search);
+    const accessToken = hashParams.get('token') || queryParams.get('token') || '';
+    const appId = hashParams.get('appId') || queryParams.get('appId') || '263652521803';
+    const apiKey = hashParams.get('key') || queryParams.get('key') || '';
+    const callbackUrl = hashParams.get('callback') || queryParams.get('callback') || '';
+
+    let pickerApiLoaded = false;
+
+    function setStatus(msg) {
+      document.getElementById('status').textContent = msg;
+    }
+
+    function sendResult(paramsObj) {
+      if (!callbackUrl) return;
+      const target = new URL(callbackUrl);
+      for (const [k, v] of Object.entries(paramsObj)) {
+        target.searchParams.set(k, v);
+      }
+      window.location.href = target.toString();
+    }
+
+    function openPicker() {
+      if (!pickerApiLoaded) {
+        setStatus('Google Picker 尚未載入完成，請稍候…');
+        return;
+      }
+      if (!accessToken) {
+        setStatus('缺少 Google 授權權杖，請從《WWM墨家助手》重新發起選擇。');
+        return;
+      }
+
+      const myDriveView = new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS)
+        .setIncludeFolders(true)
+        .setSelectFolderEnabled(false);
+
+      const sharedView = new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS)
+        .setOwnedByMe(false)
+        .setIncludeFolders(true);
+
+      const builder = new google.picker.PickerBuilder()
+        .setAppId(appId)
+        .setOAuthToken(accessToken)
+        .addView(myDriveView)
+        .addView(sharedView)
+        .setTitle('選擇要同步的 Google 試算表')
+        .setCallback((data) => {
+          if (data.action === google.picker.Action.PICKED && data.docs && data.docs.length > 0) {
+            const doc = data.docs[0];
+            setStatus('已選擇：' + (doc.name || doc.id) + '，正在返回《WWM墨家助手》…');
+            sendResult({
+              id: doc.id,
+              name: doc.name || '',
+              url: doc.url || ('https://docs.google.com/spreadsheets/d/' + doc.id + '/edit')
+            });
+          } else if (data.action === google.picker.Action.CANCEL) {
+            setStatus('您已取消選擇，可以關閉此分頁或點擊上方按鈕重試。');
+            document.getElementById('reopenBtn').style.display = 'inline-block';
+            sendResult({ cancelled: '1' });
+          }
+        });
+
+      if (apiKey) {
+        builder.setDeveloperKey(apiKey);
+      }
+
+      const picker = builder.build();
+      picker.setVisible(true);
+      document.getElementById('reopenBtn').style.display = 'inline-block';
+      setStatus('請在彈出的視窗中點選目標試算表…');
+    }
+
+    if (typeof gapi !== 'undefined') {
+      gapi.load('picker', () => {
+        pickerApiLoaded = true;
+        openPicker();
+      });
+    } else {
+      setStatus('無法載入 Google API，請確認網路連線後重試。');
+    }
+  </script>
+</body>
+</html>
